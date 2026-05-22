@@ -1,0 +1,1146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart | The Brew Corner</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --gold:#c9a84c;
+  --gold-light:#e8c97e;
+  --dark:#0e0c09;
+  --card-bg:rgba(255,255,255,0.04);
+  --border:rgba(255,255,255,0.08);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--dark);
+  color:white;
+}
+
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 50px;
+  border-bottom:1px solid var(--border);
+}
+
+.logo{
+  color:var(--gold-light);
+  font-family:'Playfair Display',serif;
+  font-size:24px;
+}
+
+.page-wrap{
+  max-width:1100px;
+  margin:auto;
+  padding:40px 24px;
+  display:grid;
+  grid-template-columns:1fr 360px;
+  gap:30px;
+}
+
+.cart-list{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+.cart-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px;
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:18px;
+}
+
+.item-name{
+  font-weight:600;
+}
+
+.qty-controls{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.qty-btn{
+  width:32px;
+  height:32px;
+  border:none;
+  border-radius:50%;
+  background:var(--gold);
+  color:#111;
+  cursor:pointer;
+  font-weight:700;
+}
+
+.summary{
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:28px;
+  height:fit-content;
+}
+
+.summary h2{
+  font-family:'Playfair Display',serif;
+  margin-bottom:20px;
+  color:var(--gold-light);
+}
+
+.summary-breakdown{
+  margin-top:20px;
+}
+
+.price-row{
+  display:flex;
+  justify-content:space-between;
+  padding:12px 0;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.total-line{
+  font-size:22px;
+  font-weight:700;
+  color:var(--gold-light);
+}
+
+.place-btn{
+  width:100%;
+  margin-top:20px;
+  padding:14px;
+  border:none;
+  border-radius:50px;
+  background:var(--gold);
+  color:#111;
+  font-weight:700;
+  cursor:pointer;
+}
+
+#memberBadge{
+  margin-bottom:18px;
+}
+
+.empty{
+  opacity:0.6;
+}
+
+@media(max-width:750px){
+  .page-wrap{
+    grid-template-columns:1fr;
+  }
+}
+
+.nav-links{
+  display:flex;
+  gap:10px;
+  list-style:none;
+}
+
+.nav-links li{
+  padding:8px 16px;
+  border-radius:50px;
+  cursor:pointer;
+  color:rgba(255,255,255,0.7);
+  transition:0.2s;
+}
+
+.nav-links li:hover{
+  background:var(--gold);
+  color:#111;
+}
+
+/* ORDER TYPE PREMIUM */
+
+.order-box{
+  margin-bottom:24px;
+}
+
+.order-title{
+  font-size:14px;
+  opacity:0.7;
+  margin-bottom:14px;
+}
+
+.order-options{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+.order-card{
+  padding:16px 10px;
+  border-radius:18px;
+
+  background:rgba(255,255,255,0.03);
+
+  border:1px solid rgba(255,255,255,0.06);
+
+  text-align:center;
+
+  cursor:pointer;
+
+  transition:0.25s;
+}
+
+.order-card:hover{
+  transform:translateY(-3px);
+  border-color:rgba(201,168,76,0.25);
+}
+
+.order-card.active{
+  background:rgba(201,168,76,0.08);
+  border-color:rgba(201,168,76,0.5);
+  box-shadow:
+  0 10px 30px rgba(201,168,76,0.12);
+}
+
+.order-icon{
+  font-size:26px;
+  margin-bottom:10px;
+}
+
+.order-name{
+  font-size:15px;
+  font-weight:600;
+  margin-bottom:4px;
+}
+
+.order-sub{
+  font-size:12px;
+  opacity:0.55;
+}
+
+@media(max-width:650px){
+
+  .order-options{
+    grid-template-columns:1fr;
+  }
+}
+/* ORDER TYPE */
+
+.order-type-box{
+  margin-bottom:20px;
+}
+
+.order-label{
+  display:block;
+  margin-bottom:8px;
+  font-size:14px;
+  opacity:0.7;
+}
+
+.order-select{
+  width:100%;
+  padding:13px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.08);
+  background:#1f1b14;
+  color:white;
+  font-size:14px;
+  outline:none;
+}
+
+.order-select option{
+  background:#1f1b14;
+  color:white;
+}
+
+@keyframes popupAnim{
+
+  from{
+    transform:scale(0.85);
+    opacity:0;
+  }
+
+  to{
+    transform:scale(1);
+    opacity:1;
+  }
+}
+</style>
+</head>
+<body>
+
+<nav>
+
+  <div class="logo">☕ The Brew Corner</div>
+
+  <ul class="nav-links">
+
+    <li onclick="location.href='index.html'">
+      Home
+    </li>
+
+    <li onclick="location.href='menu.html'">
+      Menu
+    </li>
+
+    <li onclick="location.href='subscription.html'">
+      Membership
+    </li>
+
+    <li style="background:var(--gold);color:#111;">
+      Cart 🛒
+    </li>
+
+  </ul>
+
+</nav>
+
+<div class="page-wrap">
+
+  <div>
+    <h1 style="margin-bottom:24px;">🛒 Your Cart</h1>
+
+    <div class="cart-list" id="cartList"></div>
+  </div>
+
+  <div class="summary">
+
+    <h2>Order Summary</h2>
+
+    <div id="memberBadge"></div>
+
+    <div class="summary-breakdown">
+
+      <div class="price-row">
+        <span>Subtotal</span>
+        <span id="subTotal">₹0</span>
+      </div>
+
+      <div class="price-row" id="discountRow" style="display:none;color:#6dffb3;">
+        <span>Membership Discount</span>
+        <span id="discountAmount">-₹0</span>
+      </div>
+
+      <div class="price-row total-line">
+        <span>Total</span>
+        <span id="grandTotal">₹0</span>
+      </div>
+
+      <div class="price-row"
+id="deliveryRow">
+
+  <span>
+    Delivery Charges
+  </span>
+
+  <span id="deliveryCharge">
+    ₹0
+  </span>
+
+</div>
+
+      <!-- ORDER TYPE -->
+
+<div class="order-type-box">
+
+  <!-- ORDER TYPE -->
+
+<div class="order-box">
+
+  <div class="order-title">
+
+    Choose Order Type
+
+  </div>
+
+  <div class="order-options">
+
+    <!-- PICKUP -->
+
+    <div class="order-card active"
+    id="pickupCard"
+    onclick="selectOrderType('pickup')">
+
+      <div class="order-icon">
+        🛍️
+      </div>
+
+      <div class="order-name">
+        Pickup
+      </div>
+
+      <div class="order-sub">
+        Collect from cafe
+      </div>
+
+    </div>
+
+    <!-- DINE IN -->
+
+    <div class="order-card"
+    id="dineinCard"
+    onclick="selectOrderType('dinein')">
+
+      <div class="order-icon">
+        🍽️
+      </div>
+
+      <div class="order-name">
+        Dine In
+      </div>
+
+      <div class="order-sub">
+        Enjoy at cafe
+      </div>
+
+    </div>
+
+    <!-- DELIVERY -->
+
+    <div class="order-card"
+    id="deliveryCard"
+    onclick="selectOrderType('delivery')">
+
+      <div class="order-icon">
+        🚚
+      </div>
+
+      <div class="order-name">
+        Delivery
+      </div>
+
+      <div class="order-sub">
+        Delivered to you
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+  </select>
+
+</div>
+
+    </div>
+<!-- DELIVERY ADDRESS -->
+
+<div id="deliveryAddressBox"
+style="
+display:none;
+margin-top:20px;
+">
+
+  <label class="order-label">
+    Delivery Address
+  </label>
+
+  <textarea
+  id="deliveryAddress"
+  class="order-select"
+  style="
+  min-height:90px;
+  resize:none;
+  font-family:'DM Sans',sans-serif;
+  "
+  placeholder="Enter full delivery address..."
+  ></textarea>
+
+</div>
+
+<!-- PAYMENT -->
+
+<!-- PAYMENT -->
+
+<div style="margin-top:20px;">
+
+  <label class="order-label">
+    Payment Method
+  </label>
+
+  <select
+  id="paymentMethod"
+  class="order-select"
+  onchange="switchPaymentFields()">
+
+    <option value="">
+      Select payment method
+    </option>
+
+    <option value="Cash on Delivery">
+      Cash on Delivery
+    </option>
+
+    <option value="UPI">
+      UPI
+    </option>
+
+    <option value="Card">
+      Credit / Debit Card
+    </option>
+
+  </select>
+
+</div>
+
+<!-- CARD FIELDS -->
+
+<div id="cardFields"
+style="
+display:none;
+margin-top:18px;
+">
+
+  <input
+  type="text"
+  id="cardName"
+  class="order-select"
+  style="margin-bottom:12px;"
+  placeholder="Card Holder Name">
+
+  <input
+  type="text"
+  id="cardNumber"
+  class="order-select"
+  style="margin-bottom:12px;"
+  placeholder="Card Number">
+
+  <div style="
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  ">
+
+    <input
+    type="text"
+    id="expiry"
+    class="order-select"
+    placeholder="MM/YY">
+
+    <input
+    type="password"
+    id="cvv"
+    class="order-select"
+    placeholder="CVV">
+
+  </div>
+
+</div>
+
+<!-- UPI FIELD -->
+
+<div id="upiFields"
+style="
+display:none;
+margin-top:18px;
+">
+
+  <input
+  type="text"
+  id="upiId"
+  class="order-select"
+  placeholder="Enter UPI ID">
+
+</div>
+
+<!-- SUCCESS POPUP -->
+
+<div id="successOverlay"
+style="
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.82);
+backdrop-filter:blur(8px);
+z-index:9999;
+justify-content:center;
+align-items:center;
+padding:20px;
+">
+
+  <div style="
+  width:100%;
+  max-width:420px;
+  background:#171410;
+  border:1px solid rgba(201,168,76,0.2);
+  border-radius:28px;
+  padding:40px 30px;
+  text-align:center;
+  animation:popupAnim 0.3s ease;
+  ">
+
+    <div style="
+    width:82px;
+    height:82px;
+    margin:auto;
+    border-radius:50%;
+    background:linear-gradient(
+      135deg,
+      #c9a84c,
+      #e8c97e
+    );
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:40px;
+    color:#111;
+    margin-bottom:22px;
+    ">
+      ✓
+    </div>
+
+    <h2 style="
+    font-family:'Playfair Display',serif;
+    color:#e8c97e;
+    font-size:34px;
+    margin-bottom:12px;
+    ">
+      Order Confirmed
+    </h2>
+
+    <p style="
+    opacity:0.7;
+    line-height:1.7;
+    margin-bottom:24px;
+    font-size:15px;
+    ">
+
+      Your order has been placed successfully
+      and is now being prepared.
+
+    </p>
+
+    <div style="
+    background:rgba(201,168,76,0.08);
+    border:1px solid rgba(201,168,76,0.15);
+    border-radius:18px;
+    padding:18px;
+    color:#e8c97e;
+    font-weight:600;
+    ">
+
+      ☕ Thank you for choosing
+      The Brew Corner
+
+    </div>
+
+  </div>
+
+</div>
+
+    <button class="place-btn" onclick="placeOrder()">
+      Place Order
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+const cartList = document.getElementById("cartList");
+
+/* ORDER TYPE */
+
+let orderType = "pickup";
+
+/* RENDER CART */
+
+function renderCart(){
+
+  if(cart.length === 0){
+
+    cartList.innerHTML = `
+      <div class="empty">
+        Your cart is empty.
+      </div>
+    `;
+
+    updateCartTotal();
+    return;
+  }
+
+  cartList.innerHTML = "";
+
+  cart.forEach((item,index)=>{
+
+    cartList.innerHTML += `
+
+      <div class="cart-item">
+
+        <div>
+
+          <div class="item-name">
+            ${item.name}
+          </div>
+
+          <div style="
+          opacity:0.6;
+          font-size:13px;
+          ">
+
+            ₹${item.price} each
+
+          </div>
+
+        </div>
+
+        <div class="qty-controls">
+
+          <button
+          class="qty-btn"
+          onclick="changeQty(${index},-1)">
+            -
+          </button>
+
+          <span>
+            ${item.qty}
+          </span>
+
+          <button
+          class="qty-btn"
+          onclick="changeQty(${index},1)">
+            +
+          </button>
+
+        </div>
+
+      </div>
+    `;
+  });
+
+  updateCartTotal();
+}
+
+/* CHANGE QTY */
+
+function changeQty(index,change){
+
+  cart[index].qty += change;
+
+  if(cart[index].qty <= 0){
+
+    cart.splice(index,1);
+  }
+
+  localStorage.setItem(
+    "cart",
+    JSON.stringify(cart)
+  );
+
+  renderCart();
+}
+
+/* UPDATE TOTAL */
+
+function updateCartTotal(){
+
+  let subtotal = 0;
+
+  cart.forEach(item=>{
+
+    subtotal += item.price * item.qty;
+
+  });
+
+  /* MEMBERSHIP */
+
+  let membership =
+  JSON.parse(
+    localStorage.getItem("membership")
+  );
+
+  let discountPercent = 0;
+
+  let freeDelivery = false;
+
+  if(membership && membership.active){
+
+    discountPercent =
+    membership.discount;
+
+    freeDelivery =
+    membership.freeDelivery;
+  }
+
+  /* DELIVERY */
+
+  let deliveryFee = 0;
+
+  if(orderType === "delivery"){
+
+    deliveryFee = 60;
+
+    if(freeDelivery){
+
+      deliveryFee = 0;
+    }
+  }
+
+  /* TOTAL */
+
+  let subtotalWithDelivery =
+  subtotal + deliveryFee;
+
+  let discountValue =
+  (subtotalWithDelivery * discountPercent)
+  / 100;
+
+  let finalTotal =
+  subtotalWithDelivery - discountValue;
+
+  /* SUBTOTAL */
+
+  document.getElementById(
+    "subTotal"
+  ).innerText =
+  `₹${subtotal}`;
+
+  /* DELIVERY UI */
+
+  if(orderType === "delivery"){
+
+    if(freeDelivery){
+
+      document.getElementById(
+        "deliveryCharge"
+      ).innerHTML = `
+
+        <span style="
+        color:#6dffb3;
+        font-weight:700;
+        ">
+          FREE
+        </span>
+
+        <span style="
+        text-decoration:line-through;
+        opacity:0.45;
+        margin-left:6px;
+        ">
+          ₹60
+        </span>
+      `;
+
+    } else {
+
+      document.getElementById(
+        "deliveryCharge"
+      ).innerText = "₹60";
+    }
+
+  } else {
+
+    document.getElementById(
+      "deliveryCharge"
+    ).innerHTML = `
+
+      <span style="
+      opacity:0.5;
+      ">
+        —
+      </span>
+    `;
+  }
+
+  /* DISCOUNT */
+
+  if(discountPercent > 0){
+
+    document.getElementById(
+      "discountRow"
+    ).style.display = "flex";
+
+    document.getElementById(
+      "discountAmount"
+    ).innerText =
+
+    `-₹${discountValue.toFixed(0)}
+    (${discountPercent}% OFF)`;
+
+  } else {
+
+    document.getElementById(
+      "discountRow"
+    ).style.display = "none";
+  }
+
+  /* GRAND TOTAL */
+
+  document.getElementById(
+    "grandTotal"
+  ).innerText =
+  `₹${finalTotal.toFixed(0)}`;
+
+  /* MEMBER BADGE */
+
+  if(membership && membership.active){
+
+    document.getElementById(
+      "memberBadge"
+    ).innerHTML = `
+
+      <div style="
+        padding:14px;
+        border-radius:14px;
+        background:
+        rgba(201,168,76,0.08);
+
+        border:
+        1px solid
+        rgba(201,168,76,0.2);
+
+        color:#e8c97e;
+
+        text-align:center;
+
+        font-weight:600;
+      ">
+
+        ✨ ${membership.name}
+        Active
+
+        <br><br>
+
+        ${membership.discount}% OFF
+
+        ${membership.freeDelivery
+          ? "<br>🚚 FREE DELIVERY"
+          : ""}
+
+      </div>
+    `;
+
+  } else {
+
+    document.getElementById(
+      "memberBadge"
+    ).innerHTML = "";
+  }
+}
+
+/* ORDER TYPE */
+
+function selectOrderType(type){
+
+  orderType = type;
+
+  document.querySelectorAll(".order-card")
+  .forEach(card=>{
+
+    card.classList.remove("active");
+
+  });
+
+  document.getElementById(
+    type + "Card"
+  ).classList.add("active");
+
+  /* SHOW ADDRESS */
+
+  if(type === "delivery"){
+
+    document.getElementById(
+      "deliveryAddressBox"
+    ).style.display = "block";
+
+  } else {
+
+    document.getElementById(
+      "deliveryAddressBox"
+    ).style.display = "none";
+  }
+
+  updateCartTotal();
+}
+/* PAYMENT FIELDS */
+
+function switchPaymentFields(){
+
+  let method =
+  document.getElementById(
+    "paymentMethod"
+  ).value;
+
+  document.getElementById(
+    "cardFields"
+  ).style.display = "none";
+
+  document.getElementById(
+    "upiFields"
+  ).style.display = "none";
+
+  /* CARD */
+
+  if(method === "Card"){
+
+    document.getElementById(
+      "cardFields"
+    ).style.display = "block";
+  }
+
+  /* UPI */
+
+  if(method === "UPI"){
+
+    document.getElementById(
+      "upiFields"
+    ).style.display = "block";
+  }
+}
+/* PLACE ORDER */
+
+function placeOrder(){
+
+  if(cart.length === 0){
+
+    alert("Your cart is empty.");
+    return;
+  }
+
+  let paymentMethod =
+  document.getElementById(
+    "paymentMethod"
+  ).value;
+
+  if(!paymentMethod){
+
+    alert("Please select payment method.");
+    return;
+  }
+  /* CARD VALIDATION */
+
+if(paymentMethod === "Card"){
+
+  let cardName =
+  document.getElementById(
+    "cardName"
+  ).value.trim();
+
+  let cardNumber =
+  document.getElementById(
+    "cardNumber"
+  ).value.trim();
+
+  let expiry =
+  document.getElementById(
+    "expiry"
+  ).value.trim();
+
+  let cvv =
+  document.getElementById(
+    "cvv"
+  ).value.trim();
+
+  if(
+    !cardName ||
+    !cardNumber ||
+    !expiry ||
+    !cvv
+  ){
+
+    alert(
+      "Please fill all card details."
+    );
+
+    return;
+  }
+}
+
+/* UPI VALIDATION */
+
+if(paymentMethod === "UPI"){
+
+  let upi =
+  document.getElementById(
+    "upiId"
+  ).value.trim();
+
+  if(!upi){
+
+    alert(
+      "Please enter UPI ID."
+    );
+
+    return;
+  }
+}
+
+  let address = "";
+
+  if(orderType === "delivery"){
+
+    address =
+    document.getElementById(
+      "deliveryAddress"
+    ).value.trim();
+
+    if(!address){
+
+      alert(
+        "Please enter delivery address."
+      );
+
+      return;
+    }
+  }
+
+  let orders =
+  JSON.parse(
+    localStorage.getItem("orders")
+  ) || [];
+
+  orders.push({
+
+    items:cart,
+
+    orderType:orderType,
+
+    paymentMethod:paymentMethod,
+
+    address:address,
+
+    orderedAt:new Date().toLocaleString()
+
+  });
+
+  localStorage.setItem(
+    "orders",
+    JSON.stringify(orders)
+  );
+
+  localStorage.removeItem("cart");
+
+  /* SHOW POPUP */
+
+  document.getElementById(
+    "successOverlay"
+  ).style.display = "flex";
+
+  /* REDIRECT */
+
+  setTimeout(()=>{
+
+    window.location.href =
+    "index.html";
+
+  },3000);
+}
+
+/* INITIAL */
+
+renderCart();
+</script>
+
+</body>
+</html>
